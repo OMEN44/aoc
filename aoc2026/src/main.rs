@@ -3,6 +3,7 @@ mod task1;
 mod task2;
 mod task4;
 mod task5;
+mod task6;
 
 use std::io;
 
@@ -27,6 +28,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         // 2 => task2::task2(input),
         4 => task4::task4(input),
         5 => task5::task5(input),
+        6 => task6::task6(input),
         _ => println!("nice try"),
     }
 
