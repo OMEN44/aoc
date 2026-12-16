@@ -1,6 +1,7 @@
-mod task1;
-// mod task2;
 mod input;
+mod task1;
+mod task2;
+mod task4;
 mod task5;
 
 use std::io;
@@ -22,8 +23,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let input = input::fetch_input(YEAR, number)?;
 
     match number {
-        1 => task1::task1(),
+        1 => task1::task1(input),
         // 2 => task2::task2(input),
+        4 => task4::task4(input),
         5 => task5::task5(input),
         _ => println!("nice try"),
     }

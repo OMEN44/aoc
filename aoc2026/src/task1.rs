@@ -1,22 +1,8 @@
-use std::{collections::HashMap, fs};
+use std::collections::HashMap;
 
-fn load() -> String {
-    let contents = fs::read_to_string("src/task1_input.txt");
-
-    match contents {
-        Ok(contents) => contents,
-        Err(_) => {
-            println!("Error reading file");
-            String::new()
-        }
-    }
-}
-
-pub fn task1() {
-    println!("loading data...");
-
-    let data_string = load();
-    let data = data_string.split("\n").collect::<Vec<&str>>();
+pub fn task1(input: String) {
+    let mut data = input.split("\n").collect::<Vec<&str>>();
+    data.pop();
 
     let mut distribution: HashMap<i32, i32> = HashMap::new();
 
