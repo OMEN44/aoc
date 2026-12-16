@@ -1,11 +1,14 @@
 mod task1;
+// mod task2;
+mod input;
+mod task5;
 
 use std::io;
-use task1::task1;
 
-const MAX: u8 = 1;
+const MAX: u8 = 12;
+const YEAR: i32 = 2026;
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut input_string = String::new();
 
     io::stdin()
@@ -15,10 +18,15 @@ fn main() {
     let number: i32 = input_string.trim().parse().expect("expected a number");
 
     println!("Starting day {number}");
-    
+
+    let input = input::fetch_input(YEAR, number)?;
+
     match number {
-        1 => task1(),
-        _ => println!("nice try")
+        1 => task1::task1(),
+        // 2 => task2::task2(input),
+        5 => task5::task5(input),
+        _ => println!("nice try"),
     }
 
+    Ok(())
 }

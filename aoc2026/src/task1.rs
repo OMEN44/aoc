@@ -1,8 +1,8 @@
-use std::{collections::{HashMap}, fs};
+use std::{collections::HashMap, fs};
 
 fn load() -> String {
     let contents = fs::read_to_string("src/task1_input.txt");
-    
+
     match contents {
         Ok(contents) => contents,
         Err(_) => {
@@ -26,13 +26,17 @@ pub fn task1() {
         *count += 1;
     }
 
-    let mut keyval_pairs: Vec<(i32, i32)> = distribution
-        .into_iter()
-        .collect();
+    let mut keyval_pairs: Vec<(i32, i32)> = distribution.into_iter().collect();
     keyval_pairs.sort_by_key(|k| k.1);
-    
+
     keyval_pairs.reverse();
-    println!("Output (part 1): {}", keyval_pairs[0].0 * keyval_pairs[1].0 * keyval_pairs[2].0);
+    println!(
+        "Output (part 1): {}",
+        keyval_pairs[0].0 * keyval_pairs[1].0 * keyval_pairs[2].0
+    );
     keyval_pairs.reverse();
-    println!("Output (part 2): {}", keyval_pairs[0].0 * keyval_pairs[1].0 * keyval_pairs[2].0);
+    println!(
+        "Output (part 2): {}",
+        keyval_pairs[0].0 * keyval_pairs[1].0 * keyval_pairs[2].0
+    );
 }
