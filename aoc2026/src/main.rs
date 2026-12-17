@@ -1,6 +1,7 @@
 mod input;
 mod task1;
 mod task2;
+mod task3;
 mod task4;
 mod task5;
 mod task6;
@@ -26,6 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match number {
         1 => task1::task1(input),
         // 2 => task2::task2(input),
+        3 => task3::task3(input),
         4 => task4::task4(input),
         5 => task5::task5(input),
         6 => task6::task6(input),
