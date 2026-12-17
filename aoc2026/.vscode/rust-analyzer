@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+workspace_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+repo_dir=$(CDPATH= cd -- "$workspace_dir/.." && pwd)
+
+cd "$repo_dir"
+exec devenv shell --profile aoc26 -- rust-analyzer "$@"
