@@ -154,15 +154,15 @@ fn task3v3(input: String) -> i32 {
     Then if the right angle exists check for the 4th corner
     */
 
-    for tree in trees 
+    for tree in trees
     // let tree = trees[0];
-        {
+    {
         // -2 not -1 since a square cannot start along the right or bottom wall
         let right_space = width - tree.0 - 1;
         // println!("tree: ({}, {}), right: {right_space}, bottom: {down_space}", tree.0, tree.1);
         let total = std::cmp::max(
             (width - tree.0 - 1) * (height - tree.1), // horizontal lines
-            (tree.0+ 1) * (height - tree.1 - 1), // vertical lines
+            (tree.0 + 1) * (height - tree.1 - 1),     // vertical lines
         );
 
         for i in 0..total {
@@ -181,13 +181,16 @@ fn task3v3(input: String) -> i32 {
 
                 if trees_set.contains(&point_b) {
                     // println!("\t\tright angle!");
-                    let final_point = (point_b.0 + (point_a.0 - tree.0), point_b.1 + (point_a.1 - tree.1));
+                    let final_point = (
+                        point_b.0 + (point_a.0 - tree.0),
+                        point_b.1 + (point_a.1 - tree.1),
+                    );
 
-                        if trees_set.contains(&final_point) {
-                            // println!("FOUND ONE");
-                            // println!();
-                            count += 1;
-                        }
+                    if trees_set.contains(&final_point) {
+                        // println!("FOUND ONE");
+                        // println!();
+                        count += 1;
+                    }
                 }
             }
         }
