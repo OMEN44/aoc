@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{HashMap, HashSet, VecDeque},
     time::Instant,
 };
 
@@ -49,14 +49,14 @@ pub fn task6(input: String) {
      */
 
     let v1 = Instant::now();
-    let v1_output = task6v1(test_1.clone(), false);
+    let v1_output = task6v1(test.clone(), false);
     let v1_duration = v1.elapsed();
     println!("v1 (part 1) -> {v1_output} ({:?})", v1_duration);
 
-    // let v1 = Instant::now();
-    // let v1_output = task6v1(input.clone(), true);
-    // let v1_duration = v1.elapsed();
-    // println!("v1 (part 2) -> {v1_output} ({:?})", v1_duration);
+    let v1 = Instant::now();
+    let v1_output = task6v1(test.clone(), true);
+    let v1_duration = v1.elapsed();
+    println!("v1 (part 2) -> {v1_output} ({:?})", v1_duration);
 }
 
 fn task6v1(input: String, part2: bool) -> i32 {
@@ -68,8 +68,6 @@ fn task6v1(input: String, part2: bool) -> i32 {
         if let Some((left, right)) = line.split_once('-') {
             let right_parts: Vec<i32> = right.split(',').filter_map(|s| s.parse().ok()).collect();
             let left_id = left.parse::<i32>().unwrap();
-
-            print!("{left_id} -> {:?}, adding: ", right_parts);
 
             let mut new: Vec<i32> = Vec::new();
             if let Some(connection) = connections.get_mut(&left_id) {
@@ -87,9 +85,7 @@ fn task6v1(input: String, part2: bool) -> i32 {
                     new.push(right_id);
                 }
             }
-            println!("{:?}", new);
         } else {
-            println!("fail: {:?}", line);
         }
     }
 
@@ -115,6 +111,13 @@ fn task6v1(input: String, part2: bool) -> i32 {
         };
     }
 
+    let targets: HashSet<i32> = HashSet::from([1, 2, 3, 7]);
+    let mut target_positions: HashMap<i32, (usize, usize)> = HashMap::new();
+
+    if targets.contains(&first_corner_id) {
+        target_positions.insert(first_corner_id, (0, 0));
+    }
+
     // Create a 2d map
     let mut map: Vec<Vec<i32>> = Vec::new();
     // assuming its a square
@@ -124,58 +127,74 @@ fn task6v1(input: String, part2: bool) -> i32 {
     map.resize(side_len, row);
     map[0][0] = first_corner_id;
 
-    println!("cons: {:?}", connections);
-
     let mut visited: HashSet<i32> = HashSet::new();
     visited.insert(first_corner_id);
 
     // create the first row
-    // let first_row = map[0].clone();
     for x in 0..map[0].len() - 1 {
-        print!("testing: {} -> ", map[0][x]);
         let links = connections.get(&map[0][x]).unwrap();
-        print!("{:?}", links);
         for link in links {
             if !visited.contains(link) && (edges.contains(link) || corners.contains(link)) {
-                println!(", inserting: {} @ ({}, {0})", *link, x + 1);
                 map[0][x + 1] = *link;
                 visited.insert(*link);
                 break;
             }
         }
-        println!("{:?}", map);
     }
 
-    // for (y, row) in map.iter().enumerate() {
-    //     for (x, value) in row.iter().enumerate() {
-    //         let links = connections.get(value).unwrap();
-    //         for link in links {
-    //             if edges.contains(link) {
+    for y in 0..side_len - 1 {
+        for x in 0..side_len {
+            let last = map[y][x];
+            let children = connections[&last].clone();
+            for id in children {
+                if !visited.contains(&id) {
+                    map[y + 1][x] = id;
+                    visited.insert(id);
+                }
+                if targets.contains(&id) && !target_positions.contains_key(&id) {
+                    target_positions.insert(id, (x, y + 1));
+                }
+            }
+        }
+    }
 
-    //             }
-    //         }
-    //     }
-    // }
+    for (j, row) in map.iter().enumerate() {
+        for (i, item) in row.iter().enumerate() {
+            print!("{:^4}", item);
+            if i != row.len() - 1 {
+                print!("--");
+            }
+        }
+        println!();
+        if j != map.len() - 1 {
+            for _ in 0..row.len() {
+                print!(" |    ");
+            }
+        }
+        println!();
+    }
 
-    // for id in map[0] {
-    //     for link in connections.get(&id).unwrap() {
-    //         if edges.contains(link) {}
-    //     }
-    // }
+    if !part2 {
+        count = map[side_len / 2][side_len / 2];
+    } else {
+        let mut positive_x = 1;
+        let mut positive_y = 1;
 
-    // let mut visited: HashSet<i32> = HashSet::from([first_corner_id]);
-    // let mut map: Vec<Vec<i32>> = Vec::new();
-    // // assuming its a square
-    // let side_len = connections.len().isqrt();
-    // map.push(Vec::from([first_corner_id]));
-    // map[0].resize(side_len, -1);
+        println!("{:?}", target_positions);
+        println!("{{7: (12, 22), 1: (11, 20), 2: (10, 22), 3: (12, 20)}}");
 
-    // let mut q: Vec<i32> = Vec::from([first_corner_id]);
-    // if let Some(first_corner) = connections.get(corners.) {
-    //     while !connected_corner {
-
-    //     }
-    // }
+        println!(
+            "position checkes:\n - 1 -> {}\n - 2 -> {}\n - 3 -> {}\nmeaning 7 -> {}, {}",
+            // target_positions[&1] == (47, 30),
+            // target_positions[&2] == (29, 59),
+            // target_positions[&3] == (56, 35),
+            target_positions[&1] == (11, 20),
+            target_positions[&2] == (10, 22),
+            target_positions[&3] == (12, 20),
+            12,
+            22
+        )
+    }
 
     return count;
 }
